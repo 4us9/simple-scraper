@@ -15,7 +15,14 @@ def scrape():
     #BS constructor followed by passing in HTML string & built-in Python HTML parser for a nagigable tree
     soup = BeautifulSoup(response.text, 'html.parser') 
     
-    print(soup) #a more decorated output thanks to BS
-
+    #print(soup) #a more decorated output thanks to BS
+    
+    #Now we select specific things we are interested in
+    
+    title_of_book = soup.select_('h3').text #get text of h3 which is title of book in this case using CSS selectors
+    print(title_of_book)
+    
 if __name__ == '__main__':
     scrape() #upon calling this script, run the scrape function to scrape the url listed.
+    
+    
