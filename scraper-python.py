@@ -18,9 +18,13 @@ def scrape():
     #print(soup) #a more decorated output thanks to BS
     
     #Now we select specific things we are interested in
+    #In this case title. So based on HTML structure, I want title from the <a> tag
     
-    title_of_book = soup.select_('h3').text #get text of h3 which is title of book in this case using CSS selectors
-    print(title_of_book)
+    for title in soup.select('h3 a'): #loop because select returns a list of the matches
+        title_of_book = title.get("title")
+        
+        print(title_of_book)
+        print("\n")
     
 if __name__ == '__main__':
     scrape() #upon calling this script, run the scrape function to scrape the url listed.
