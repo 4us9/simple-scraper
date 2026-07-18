@@ -6,3 +6,16 @@ import requests
 
 from bs4 import BeautifulSoup #bs means BeautifulSoup
 
+def scrape():
+    url = 'https://books.toscrape.com/' 
+    
+    response = requests.get(url) #request lib to get this URL
+    
+    #Parsing the HMTL doc.
+    #BS constructor followed by passing in HTML string & built-in Python HTML parser for a nagigable tree
+    soup = BeautifulSoup(response.text, 'html.parser') 
+    
+    print(soup) #a more decorated output thanks to BS
+
+if __name__ == '__main__':
+    scrape() #upon calling this script, run the scrape function to scrape the url listed.
